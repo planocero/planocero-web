@@ -314,6 +314,16 @@ body.vp .hero,body.vp #vinicio,body.vp .hnota{display:none}
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#1f8f57;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.4)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 [hidden]{display:none!important}
+.retr{border-radius:16px;padding:16px 18px;margin-top:14px;background:rgba(224,178,58,.14);border:1px solid rgba(224,178,58,.5)}
+.retr b{display:block;font:700 38px/1 'Barlow Semi Condensed',sans-serif;color:var(--pa)}.retr p{margin:8px 0 0;font-size:16px;color:var(--pa)}
+#vagenda .mods strong,#vprecios .e1 .vals strong{font-size:38px}
+.cres{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.cres{grid-template-columns:1fr}}
+.cres li{border-radius:16px;padding:16px 18px}.cres b{display:block;color:var(--pa);font:600 20px 'Barlow Semi Condensed',sans-serif;margin-bottom:4px}
+.ptx ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.ptx h2{font:600 24px/1.1 'Barlow Semi Condensed',sans-serif;color:var(--pa);margin:18px 0 0}
+@media print{body.vp header,body.vp nav,body.vp .barra,body.vp .wa,body.vp .pie,body.vp .corte,body.vp .borr,body.vp .tabs,.noimp,.mbar,body.vp .mbar{display:none!important}body.vp{background:#fff}#vcondiciones,#vcondiciones *{color:#1C263B!important;background:none!important;backdrop-filter:none!important}#vcondiciones .ppriv{padding:0}#vcondiciones .ptit{font-size:40px}#vcondiciones li,#vcondiciones h2{break-inside:avoid;break-after:auto}#vcondiciones h2{break-after:avoid}}
+#fcaso .kent{grid-template-columns:minmax(0,1fr)}#fcaso .lnk{align-self:flex-start;margin:-16px 0 -8px;display:inline-flex;align-items:center;font-size:15px;min-height:44px;text-align:left}
+#kpide{display:flex;flex-direction:column;gap:18px}#kpide h2{font-size:28px;margin:0}
 /* subpagina revision */
 .prev{padding-top:150px}
 .pizq{position:sticky;top:110px}@media(max-width:940px){.pizq{position:static}.prev{padding-top:120px}}
@@ -832,6 +842,7 @@ body:has(#vreserva:not([hidden])) .mbar{display:none}@media(max-width:480px){.rd
     <div class="et e1 glass"><div class="eh"><i>1</i><div><p class="sub">Primero</p><h3 role="heading" aria-level="2">Saber si se puede</h3></div></div>
       <p>Un arquitecto visita tu casa y te entrega un informe firmado, que dice si se puede regularizar y por qué vía.</p>
       <div class="vals"><div><span>Express, con tus papeles</span><strong>$60.000</strong></div><div><span>Con gestión de documentos</span><strong>$100.000</strong></div></div>
+      <div class="retr" role="note"><b>Sin derecho a retracto</b><p>En la visita reservamos la hora de un arquitecto para ti, así que este servicio no tiene derecho a retracto. En su lugar puedes cancelar hasta 4 horas antes y te devolvemos el 100%.</p></div>
       <ul class="hechos"><li>Se paga al confirmar la visita.</li><li>Si contratas dentro de 15 días, se descuenta completo del expediente.</li><li>Si el resultado es rojo, tu gasto llega hasta aquí.</li></ul>
       <a class="go" href="/planocero-web/agenda/" data-r="#/agenda">Agendar mi visita<span aria-hidden="true">→</span></a></div>
     <div class="et e2"><span class="of">Oferta vigente −15%</span><div class="eh"><i>2</i><div><p class="sub">Después, solo si se puede</p><h3 role="heading" aria-level="2">Hacer el trámite</h3></div></div>
@@ -859,7 +870,7 @@ body:has(#vreserva:not([hidden])) .mbar{display:none}@media(max-width:480px){.rd
   </div>
   <h2 style="margin-top:72px">Reglas claras</h2>
   <div class="tres dos">
-    <div class="glass"><b>Cambiar o cancelar la visita</b><p>Hasta 4 horas antes reprogramas las veces que quieras, o cancelas con devolución del 100%. Con menos de 4 horas, o si no hay nadie en la casa, se devuelve el 80%.</p></div>
+    <div class="glass"><b>Cambiar o cancelar la visita</b><p>Hasta 4 horas antes reprogramas las veces que quieras, o cancelas con devolución del 100%. Con menos de 4 horas, o si no hay nadie en la casa, se devuelve el 80%. <a href="/planocero-web/condiciones/" data-r="#/condiciones">Ver las condiciones</a></p></div>
     <div class="glass"><b>Si el informe sale rojo</b><p>Recibes el informe con las razones y no pagas el expediente. El valor de la visita no se devuelve, porque el trabajo ya se hizo.</p></div>
     <div class="glass"><b>Derechos y copias</b><p>Los derechos del CIP, del Conservador de Bienes Raíces, las copias y los derechos municipales van aparte. Dependen de cada comuna.</p></div>
     <div class="glass"><b>Boleta o factura</b><p>Emitimos boleta. Si necesitas factura, pídela antes de firmar el contrato.</p></div>
@@ -942,14 +953,25 @@ body:has(#vreserva:not([hidden])) .mbar{display:none}@media(max-width:480px){.rd
 <section class="wrap prev">
   <h1 class="ptit">Estado de tu caso</h1>
   <div id="cent" class="duo">
-    <div><p class="lead">Aquí ves en qué etapa va tu regularización, qué sigue, tu contrato y tus pagos. Es una página privada: solo se abre con tu código de caso y tu clave.</p>
+    <div><p class="lead">Aquí ves en qué etapa va tu regularización, qué sigue, tu contrato y tus pagos. Es una página privada: solo se abre con tu enlace, o con tu código de caso y tu clave.</p>
       <p class="nota" style="margin-top:14px">¿Aún no eres cliente? Parte por la <a href="/planocero-web/revision/" data-r="#/revision">revisión gratis</a>.</p></div>
     <form class="fr glass" id="fcaso" novalidate>
+      <div id="kentra" style="display:contents">
       <div class="kent"><label class="fld"><span>Código de caso</span><input name="c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PC.014" maxlength="12" required></label>
       <label class="fld"><span>Clave</span><input name="k" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7MR-4XPT" maxlength="12" required></label></div>
-      <p class="nota">Los dos vienen en el correo con tu informe. Lo más rápido es apretar el enlace de ese correo: entra directo.</p>
+      <p class="nota">Los dos vienen en el correo con tu informe.</p>
+      <button type="button" class="lnk" id="kpedir">¿No los tienes a mano? Envíame mi enlace</button>
       <p class="aviso" id="ecaso" hidden role="alert"></p>
       <div class="fila"><button class="btn b-cta" type="submit">Ver mi caso</button></div>
+      </div>
+      <div id="kpide" hidden>
+        <h2 tabindex="-1" id="kpt">Envíame mi enlace</h2>
+        <p class="nota" id="kpn">Escribe el correo que nos diste. Te mandamos un enlace que abre tu caso directo, sin código ni clave.</p>
+        <label class="fld" id="kpl"><span>Correo</span><input name="m" type="email" autocomplete="email" maxlength="120"></label>
+        <p class="aviso" id="epide" hidden role="alert"></p>
+        <div class="fila"><button class="btn b-cta" type="submit" id="kpe">Enviar enlace</button><button type="button" class="btn b-borde" id="kpv">Volver</button></div>
+        <p class="nota">¿Cambiaste de correo o no te llega? <a href="https://wa.me/56944338845?text=Hola%2C%20necesito%20el%20enlace%20para%20ver%20mi%20caso." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+      </div>
     </form>
   </div>
   <div id="ccaso" hidden tabindex="-1"></div>
@@ -995,6 +1017,7 @@ body:has(#vreserva:not([hidden])) .mbar{display:none}@media(max-width:480px){.rd
             <label><input type="radio" name="srv" value="express" checked><span class="tile"><b>Express</b><strong>$60.000</strong><small>Tú tienes los papeles. El informe llega 1 día hábil después de la visita.</small></span></label>
             <label><input type="radio" name="srv" value="gestion"><span class="tile"><b>Con gestión de documentos</b><strong>$100.000</strong><small>Nosotros conseguimos los que falten. El plazo del informe depende de cuándo los entregue cada oficina.</small></span></label>
           </div>
+          <div class="retr" role="note"><b>Sin derecho a retracto</b><p>En la visita reservamos la hora de un arquitecto para ti, así que este servicio no tiene derecho a retracto. En su lugar puedes cancelar hasta 4 horas antes y te devolvemos el 100%.</p></div>
           <div class="docs4"><p class="nota">Para el express necesitas 4 documentos: <b>CIP</b>, <b>escritura</b> con vigencia del Conservador, <b>planos aprobados</b> de lo existente (si nunca hubo permiso, se declara) y la <b>declaración de no tener reclamaciones</b> pendientes.</p></div>
           <p class="nota">Los derechos del CIP, del Conservador y las copias se pagan aparte, como gasto reembolsable.</p>
         </fieldset>
@@ -1014,7 +1037,7 @@ body:has(#vreserva:not([hidden])) .mbar{display:none}@media(max-width:480px){.rd
           <div class="fld"><span>¿Es casa en condominio (copropiedad)?</span><div class="ops"><label><input type="radio" name="cop" value="No" required><span>No</span></label><label><input type="radio" name="cop" value="Sí"><span>Sí</span></label></div><small>Si es copropiedad, el acta de la asamblea se pide antes del contrato.</small></div>
         </fieldset>
         <div class="resu" id="resu" aria-live="polite"></div>
-        <label class="acepto"><input type="checkbox" name="acepto" required><span>Acepto las condiciones de la visita y que PlanoCero use mis datos para agendar y prestar la visita técnica, según el <a href="/planocero-web/privacidad/" data-r="#/privacidad">aviso de privacidad</a>.</span></label>
+        <label class="acepto"><input type="checkbox" name="acepto" required><span>Acepto las <a href="/planocero-web/condiciones/" data-r="#/condiciones">condiciones de la visita</a> y que PlanoCero use mis datos para agendar y prestar la visita técnica, según el <a href="/planocero-web/privacidad/" data-r="#/privacidad">aviso de privacidad</a>.</span></label>
         <p class="aviso" id="errag" hidden role="alert"></p>
         <button class="btn b-cta" type="submit">Pedir esta hora</button>
         <p class="nota">Pedir la hora no tiene costo. Te escribimos por WhatsApp antes de que pagues.</p>
@@ -1027,6 +1050,7 @@ body:has(#vreserva:not([hidden])) .mbar{display:none}@media(max-width:480px){.rd
           <li class="sg"><i aria-hidden="true"></i><b>Hasta 4 h antes de la visita</b><span>Reprogramas o cancelas cuando quieras. Si cancelas, se devuelve el 100%</span></li>
           <li class="sg d"><i aria-hidden="true"></i><b>Con menos de 4 h, o si no hay nadie en la visita</b><span>Se devuelve el 80% y retenemos el 20%</span></li>
         </ol>
+        <p class="nota" style="margin-top:12px"><a href="/planocero-web/condiciones/" data-r="#/condiciones">Ver todas las condiciones de la visita</a></p>
       </aside>
     </div>
     <div class="gracias glass" id="gracias2" hidden>
@@ -1106,6 +1130,56 @@ body:has(#vreserva:not([hidden])) .mbar{display:none}@media(max-width:480px){.rd
   <h1 class="ptit">Aquí no hay nada construido</h1>
   <p class="lead">La dirección cambió o tiene un error. Puedes partir por una de estas páginas:</p>
   <div class="fila" style="margin-top:20px"><a class="btn b-cta" href="/planocero-web/revision/" data-r="#/revision">Revisión gratis</a><a class="btn b-borde" href="/planocero-web/preguntas/" data-r="#/preguntas">Preguntas frecuentes</a><a class="btn b-borde" href="#inicio">Volver al inicio</a></div>
+</section>
+</main></template>
+<template class="vt"><main id="vcondiciones" class="vista" hidden>
+<section class="wrap ppriv">
+  <a class="b-link volver noimp" href="/planocero-web/agenda/" data-r="#/agenda">← Volver a pedir la visita</a>
+  <p class="sub" style="margin-top:24px">Visita e informe de factibilidad</p>
+  <h1 class="ptit">Condiciones de la visita</h1>
+  <ul class="cres">
+    <li class="glass"><b>Pedir hora es gratis</b>Pagas solo después de conversar con nosotros y decidir que quieres la visita.</li>
+    <li class="glass"><b>100% hasta 4 horas antes</b>Cancelas y te devolvemos todo, o cambias la hora sin costo.</li>
+    <li class="glass"><b>80% después de eso</b>También si llegamos y no hay nadie en la casa.</li>
+    <li class="glass"><b>Se descuenta completa</b>Si contratas el expediente dentro de 15 días corridos desde que recibes el informe.</li>
+  </ul>
+  <div class="ptx" id="ctx">
+    <p class="nota">Versión 1, diciembre de 2026. Estas condiciones son solo para la visita y su informe. El expediente tiene su propio contrato.</p>
+    <h2>1. El proceso, paso a paso</h2>
+    <ol><li><b>Pides la hora en la web.</b> No pagas nada y no quedas obligado a seguir.</li><li><b>Conversamos.</b> Te escribimos por WhatsApp, a más tardar el próximo día hábil, para ver tu caso y qué papeles tienes.</li><li><b>Decides y pagas.</b> Si quieres la visita, te mandamos los datos para transferir. La cuenta puede estar a nombre de la sociedad o de uno de sus representantes legales (punto 2). La hora queda confirmada cuando vemos el pago. Si el día anterior a la visita aún no está pagada, podemos liberar la hora, te avisamos y no se cobra nada.</li><li><b>Te llega la confirmación.</b> Es un correo con el día, la hora y una copia completa de estas condiciones. Con ese correo el servicio queda contratado.</li><li><b>Te visitamos.</b> Un arquitecto recorre la casa, toma medidas y saca fotos.</li><li><b>Recibes el informe.</b> Te lo mandamos firmado a tu correo, en el plazo del punto 5.</li><li><b>Tú decides si sigues.</b> No tienes obligación de contratar el expediente.</li></ol>
+    <h2>2. Quién presta el servicio</h2>
+    <p>Sociedad Profesional de Arquitectos Plano Cero Limitada, RUT 78.246.482-5, Av. Nueva Providencia 1881, of. 2305, Providencia. Representantes legales: Christtopher Angel Morales Flores e Iann Bastian Espinoza Garate.</p>
+    <p>Para consultas, cambios, devoluciones o reclamos escríbenos a <a href="mailto:oficina@planocero.cl">oficina@planocero.cl</a> o por WhatsApp al <a class="tel" href="tel:+56944338845">+56 9 4433 8845</a>. Nosotros te hablaremos por esos mismos medios. Atendemos en la Región Metropolitana.</p>
+    <h2>3. Qué incluye</h2>
+    <ul><li>Una visita de un arquitecto a tu casa, con medidas básicas y fotos.</li><li>La revisión del certificado de informaciones previas (CIP), el rol y el avalúo fiscal.</li><li>Un informe firmado por el arquitecto que te visitó. Dice si tu casa se puede regularizar (verde, amarillo o rojo), por qué vía y cuáles son los pasos que siguen.</li></ul>
+    <h2>4. Qué no incluye</h2>
+    <ul><li>Los planos, el expediente y el ingreso a la municipalidad. Eso va en el contrato, si decides seguir.</li><li>Los derechos del CIP, del Conservador de Bienes Raíces y las copias de planos. Antes de pagar alguno por ti te decimos cuánto cuesta y esperamos tu visto bueno. Después te lo cobramos aparte, con el comprobante.</li><li>Honorarios de otros profesionales, como un calculista.</li></ul>
+    <h2>5. Precio y plazo del informe</h2>
+    <ul><li><b>Express, $60.000.</b> Tú tienes los 4 documentos y nos los mandas antes de la visita: CIP, escritura con vigencia del Conservador, planos aprobados (o la declaración de que no existen) y la declaración de no tener reclamaciones pendientes. El informe llega 1 día hábil después de la visita.</li><li><b>Con gestión de documentos, $100.000.</b> Nosotros conseguimos los que falten. El plazo del informe depende de cuándo los entreguen el Conservador y la municipalidad. Te damos una fecha estimada y te avisamos si cambia.</li></ul>
+    <p>Son precios finales por todo el servicio, sin cobros por distancia ni por horas. Se paga por transferencia. Emitimos boleta y te la mandamos por correo; si necesitas factura, pídela antes de pagar.</p>
+    <h2>6. Cambiar o cancelar</h2>
+    <ul><li><b>Hasta 4 horas antes de la visita:</b> cambias la hora las veces que quieras, o cancelas y te devolvemos el 100%. Por ejemplo, si la visita es a las 16:00, tienes hasta las 12:00.</li><li><b>Con menos de 4 horas, o si no hay nadie en la casa:</b> te devolvemos el 80%, es decir, $48.000 de los $60.000 u $80.000 de los $100.000. El 20% cubre el tiempo que el arquitecto reservó para ti. Si prefieres otra hora, ese 80% queda a cuenta de la nueva visita.</li><li><b>Si nadie abre:</b> te llamamos y esperamos 15 minutos antes de irnos.</li><li><b>Si fallamos nosotros:</b> eliges entre otra hora o la devolución del 100%. Lo mismo vale si la visita no se puede hacer por algo que nadie controla, como un temporal.</li></ul>
+    <p>Para cambiar o cancelar basta un mensaje por WhatsApp o un correo, y vale la hora en que lo mandaste. La devolución se hace por transferencia, dentro de 5 días hábiles desde que nos das los datos de tu cuenta. Los derechos que ya pagamos por ti con tu visto bueno no se devuelven, y te entregamos el documento.</p>
+    <h2>7. Derecho a retracto</h2>
+    <p><b>La visita no tiene derecho a retracto.</b> La Ley 19.496, del consumidor, permite excluirlo en los servicios contratados a distancia si se avisa antes de pagar. En su lugar rige lo del punto 6: puedes cancelar sin dar razones hasta 4 horas antes, con devolución del 100%. Esto no afecta tus demás derechos como consumidor.</p>
+    <h2>8. Si el informe sale rojo</h2>
+    <p>Recibes igual el informe, con las razones. El valor de la visita no se devuelve, porque el trabajo ya se hizo, y no pagas nada más.</p>
+    <h2>9. Si el informe tiene un error o se atrasa</h2>
+    <p>Respondemos por nuestro trabajo durante 30 días hábiles desde que te entregamos el informe. Si encuentras un error nuestro, lo corregimos sin costo, con otra visita si hace falta. Si no lo corregimos, o no entregamos el informe en el plazo, puedes pedir que te devolvamos lo que pagaste. Esto se suma a los derechos que te da la ley.</p>
+    <h2>10. Si decides seguir</h2>
+    <p>Si firmas el contrato del expediente dentro de 15 días corridos desde que recibes el informe, lo que pagaste por la visita se descuenta completo del primer pago. Después de ese plazo ya no se descuenta.</p>
+    <h2>11. Qué necesitamos de ti</h2>
+    <ul><li>Que alguien mayor de 18 años nos reciba y podamos entrar a todas las piezas.</li><li>Que los datos de la casa sean verdaderos.</li><li>Que tengas la autorización de quien sea propietario, si no eres tú.</li></ul>
+    <h2>12. Hasta dónde llega el informe</h2>
+    <p>Se basa en lo que se ve durante la visita, en los documentos disponibles y en la ley vigente ese día. Lo que no se pueda comprobar queda anotado como declarado por ti. Es la opinión profesional de un arquitecto y no asegura la aprobación, que depende de la Dirección de Obras Municipales.</p>
+    <h2>13. Tus datos</h2>
+    <p>Usamos tus datos, las fotos y las medidas solo para este servicio y su trámite, según el <a href="/planocero-web/privacidad/" data-r="#/privacidad">aviso de privacidad</a>.</p>
+    <h2>14. Si algo no resulta</h2>
+    <p>Escríbenos primero y lo vemos contigo. También puedes reclamar en el Sernac o ir al juzgado de policía local de tu comuna o al de la nuestra, Providencia. Tú eliges.</p>
+    <h2>15. Si cambiamos estas condiciones</h2>
+    <p>Para ti valen las que aceptaste al pedir la visita, aunque después publiquemos otra versión.</p>
+  </div>
+  <div class="fila noimp" style="margin-top:32px"><a class="btn b-cta" href="/planocero-web/agenda/" data-r="#/agenda">Pedir mi visita</a><button type="button" class="btn b-borde" onclick="print()">Guardar o imprimir</button></div>
 </section>
 </main></template>
 <template class="vt"><main id="vprivacidad" class="vista" hidden>
@@ -1208,7 +1282,7 @@ body:has(#vreserva:not([hidden])) .mbar{display:none}@media(max-width:480px){.rd
       </div>
       <div><h4 role="heading" aria-level="2">Tu trámite</h4><ul><li><a href="/planocero-web/califica/" data-r="#/califica">¿Mi casa califica?</a></li><li><a href="/planocero-web/como/" data-r="#/como">Cómo trabajamos</a></li><li><a href="/planocero-web/precios/" data-r="#/precios">Precios</a></li><li><a href="/planocero-web/revision/" data-r="#/revision">Revisión gratis</a></li><li><a href="/planocero-web/agenda/" data-r="#/agenda">Agendar visita</a></li><li><a href="/planocero-web/caso/" data-r="#/caso">Estado de tu caso</a></li></ul></div>
       <div><h4 role="heading" aria-level="2">Ley 20.898</h4><ul><li><a href="/planocero-web/guia/" data-r="#/guia">Guía Ley 20.898</a></li><li><a href="/planocero-web/articulos/" data-r="#/articulos">Artículos</a></li><li><a href="/planocero-web/preguntas/" data-r="#/preguntas">Preguntas frecuentes</a></li><li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1087285" target="_blank" rel="noopener">Ley 20.898 en BCN</a></li></ul></div>
-      <div><h4 role="heading" aria-level="2">Nosotros</h4><ul><li><a href="/planocero-web/equipo/" data-r="#/equipo">Quiénes somos</a></li><li><a href="https://wa.me/56944338845?text=Hola%2C%20vengo%20de%20la%20web%20de%20PlanoCero%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="/planocero-web/contacto/" data-r="#/contacto">Contacto</a></li><li><a href="/planocero-web/privacidad/" data-r="#/privacidad">Aviso de privacidad</a></li></ul></div>
+      <div><h4 role="heading" aria-level="2">Nosotros</h4><ul><li><a href="/planocero-web/equipo/" data-r="#/equipo">Quiénes somos</a></li><li><a href="https://wa.me/56944338845?text=Hola%2C%20vengo%20de%20la%20web%20de%20PlanoCero%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="/planocero-web/contacto/" data-r="#/contacto">Contacto</a></li><li><a href="/planocero-web/condiciones/" data-r="#/condiciones">Condiciones de la visita</a></li><li><a href="/planocero-web/privacidad/" data-r="#/privacidad">Aviso de privacidad</a></li></ul></div>
     </div>
     <div class="legal nota" id="legal">
       <p><b style="color:var(--pa)">Aviso legal.</b> PlanoCero es un servicio privado de arquitectura. No pertenece a la municipalidad ni al Ministerio de Vivienda. La aprobación final depende de la Dirección de Obras Municipales. Los datos que entregas se usan solo para evaluar tu caso. <a href="/planocero-web/privacidad/" data-r="#/privacidad">Aviso de privacidad</a>.</p>
@@ -1373,10 +1447,10 @@ p.addEventListener('focusout',e=>{if(raton.matches&&!p.contains(e.relatedTarget)
 hamb.addEventListener('click',()=>{const o=barra.classList.toggle('abierto');hamb.setAttribute('aria-expanded',o);hamb.textContent=o?'Cerrar':'Menú'});
 document.addEventListener('click',e=>{if(!barra.contains(e.target))cierra();else if(e.target.closest('.sub-m a'))cierra()});
 addEventListener('keydown',e=>{if(e.key==='Escape')cierra()});
-const vistas={'#/privacidad':vid('vprivacidad'),'#/revision':vid('vrevision'),'#/agenda':vid('vagenda'),'#/guia':vid('vguia'),'#/califica':vid('vcalifica'),'#/precios':vid('vprecios'),'#/como':vid('vcomo'),'#/equipo':vid('vequipo'),'#/articulos':vid('varticulos'),'#/preguntas':vid('vpreguntas'),'#/preguntas/oferta':vid('vpreguntas'),'#/contacto':vid('vcontacto'),'#/caso':vid('vcaso'),'#/reserva':vid('vreserva'),'#/visita':vid('vreserva')};
+const vistas={'#/condiciones':vid('vcondiciones'),'#/privacidad':vid('vprivacidad'),'#/revision':vid('vrevision'),'#/agenda':vid('vagenda'),'#/guia':vid('vguia'),'#/califica':vid('vcalifica'),'#/precios':vid('vprecios'),'#/como':vid('vcomo'),'#/equipo':vid('vequipo'),'#/articulos':vid('varticulos'),'#/preguntas':vid('vpreguntas'),'#/preguntas/oferta':vid('vpreguntas'),'#/contacto':vid('vcontacto'),'#/caso':vid('vcaso'),'#/reserva':vid('vreserva'),'#/visita':vid('vreserva')};
 const AREAS=[["Ley 20.898", [["#/califica", "¿Mi casa califica?"], ["#/guia", "Guía de la ley"], ["#/precios", "Precios"]]], ["Tu trámite", [["#/como", "Cómo trabajamos"], ["#/agenda", "Agenda tu visita"], ["#/caso", "Estado de tu caso"]]], ["Nosotros", [["#/equipo", "Equipo"], ["#/articulos", "Artículos"], ["#/preguntas", "Preguntas frecuentes"], ["#/contacto", "Contacto"]]]];
 AREAS.forEach(([a,l],k)=>l.forEach(([h])=>{const sec=vistas[h].querySelector('section');sec.insertAdjacentHTML('afterbegin',`<nav class="tabs" aria-label="${a}"><span>${a}</span>${l.map(([x,t])=>`<a href="${x}"${x===h?' aria-current="page"':''}>${t}</a>`).join('')}</nav>`)}));
-const TIT={"#/califica": "¿Mi casa califica?", "#/guia": "Guía de la Ley 20.898", "#/precios": "Precios", "#/como": "Cómo trabajamos", "#/agenda": "Pide tu visita", "#/caso": "Estado de tu caso", "#/equipo": "Equipo", "#/articulos": "Artículos", "#/preguntas": "Preguntas frecuentes", "#/preguntas/oferta": "Preguntas frecuentes", "#/contacto": "Contacto", "#/revision": "Revisión gratis", "#/privacidad": "Aviso de privacidad"};TIT["#/reserva"]="Tu visita";TIT["#/visita"]="Revisar una visita";const TIT0='PlanoCero: tu casa en regla por la Ley del Mono';
+const TIT={"#/califica": "¿Mi casa califica?", "#/guia": "Guía de la Ley 20.898", "#/precios": "Precios", "#/como": "Cómo trabajamos", "#/agenda": "Pide tu visita", "#/caso": "Estado de tu caso", "#/equipo": "Equipo", "#/articulos": "Artículos", "#/preguntas": "Preguntas frecuentes", "#/preguntas/oferta": "Preguntas frecuentes", "#/contacto": "Contacto", "#/revision": "Revisión gratis", "#/privacidad": "Aviso de privacidad", "#/condiciones": "Condiciones de la visita"};TIT["#/reserva"]="Tu visita";TIT["#/visita"]="Revisar una visita";const TIT0='PlanoCero: tu casa en regla por la Ley del Mono';
 const VIEJAS={'#/articulo/recepcion':'#/articulo/vender-o-hipotecar','#califica':'#/califica','#faq-cupo':'#/preguntas/oferta'};
 const areaDe=h=>{const b=ART[h]?'#/articulos':h.startsWith('#/preguntas')?'#/preguntas':h;return AREAS.findIndex(([,l])=>l.some(x=>x[0]===b))};
 Object.keys(ART).forEach(h=>vistas[h]=vid('varticulo'));
@@ -1543,7 +1617,7 @@ F.addEventListener('submit',e=>{e.preventDefault();const er=document.getElementB
  try{const o={};CAMPOS.forEach(k=>o[k]=F[k].value);o.cop=F.querySelector('input[name=cop]:checked').value;localStorage.setItem(LK,JSON.stringify(o))}catch(_){}
 const fin=()=>{const g=document.getElementById('gracias2'),R=document.getElementById('resum');R.textContent='';[F.srv.value==='express'?'Express, $60.000':'Con gestión de documentos, $100.000',dn[sel.getDay()]+' '+sel.getDate()+' de '+MN[sel.getMonth()]+', '+hr.value+' h',F.dir.value].forEach(t=>{const p=document.createElement('p');p.textContent=t;R.append(p)});document.getElementById('wag').href=WA('Hola, pedí una visita en la web: '+(F.srv.value==='express'?'express':'con gestión de documentos')+', '+dn[sel.getDay()]+' '+sel.getDate()+' de '+MN[sel.getMonth()]+' a las '+hr.value+'. Mi nombre es '+F.nombre.value.trim()+'.');F.parentElement.hidden=true;g.hidden=false;scrollTo({top:0,behavior:'instant'})};
 
- const bt=F.querySelector('button[type=submit]'),o={tipo:'agenda',aviso:AVISO,srv:F.srv.value,dia:iso(sel),hora:hr.value,cop:F.querySelector('input[name=cop]:checked').value};CAMPOS.forEach(k=>o[k]=F[k].value);
+ const bt=F.querySelector('button[type=submit]'),o={tipo:'agenda',aviso:AVISO+', visita v1',srv:F.srv.value,dia:iso(sel),hora:hr.value,cop:F.querySelector('input[name=cop]:checked').value};CAMPOS.forEach(k=>o[k]=F[k].value);
  if(!sinRes){const r=LS.get('pc_rev_v1'),t=resTest(store.get());if(r)o.rev=r;if(t)o.test=t;if(igual)o.igual=true}
  bt.disabled=true;bt.textContent='Guardando tu hora…';
  enviar(o).then(r=>{if(r.ok&&r.t){location.hash='#/reserva/'+r.t;F.reset();sel=null;hs.innerHTML='';act();traeHoras();return}if(r.ok){fin();return}er.hidden=false;if(r.error==='ocupada'||r.error==='anticipacion'){er.textContent='Esa hora ya no está disponible. Elige otra, por favor.';sel=null;hs.innerHTML='';act();traeHoras()}else throw 0}).catch(()=>{er.hidden=false;er.innerHTML='No pudimos guardar la hora. Inténtalo de nuevo o escríbenos por <a href="https://wa.me/56944338845?text=Hola%2C%20vengo%20de%20la%20web%20de%20PlanoCero%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp</a>.'}).finally(()=>{bt.disabled=false;bt.textContent='Pedir esta hora'})})}}
@@ -1654,9 +1728,16 @@ const sal=()=>{clave='';$('ccaso').hidden=true;$('ccaso').innerHTML='';$('vcaso'
 const er=t=>{const e=$('ecaso');e.hidden=!t;e.textContent=t||''};
 const cod=t=>{const m=/^\s*(?:PC)?[\s.\-]*0*(\d{1,4})\s*$/i.exec(t);return m?'PC.'+m[1].padStart(3,'0'):''},cla=t=>{const x=t.toUpperCase().replace(/[^A-Z0-9]/g,'');return x.length===8?x.slice(0,4)+'-'+x.slice(4):''};
 const busca=(a,z)=>{er('');const c=cod(a),t=cla(z),k=c+'/'+t,F=$('fcaso');if(!c)return er('Revisa el código de caso. Tiene esta forma: PC.014.');if(!t)return er('Revisa la clave. Son 8 letras y números, como K7MR-4XPT.');F.c.value=c;F.k.value=t;if(/[01OIL]/.test(t))return er('La clave no usa 0, O, 1, I ni L. Revísala en el correo.');if(DEMO)return;
-const b=$('fcaso').querySelector('[type=submit]');b.disabled=true;b.textContent='Buscando…';
+const b=$('kentra').querySelector('[type=submit]');b.disabled=true;b.textContent='Buscando…';
 fetch(AGENDA_URL+'?accion=caso&k='+encodeURIComponent(k)).then(r=>r.json()).then(r=>{if(r.ok)pinta(r.caso,k);else er(r.error==='bloqueado'?'Hubo varios intentos con una clave equivocada. Por seguridad, espera 15 minutos o escríbenos por WhatsApp.':'El código y la clave no coinciden. Revísalos en el correo o escríbenos por WhatsApp.')}).catch(()=>er('No pudimos cargar tu caso. Prueba de nuevo en un momento o escríbenos por WhatsApp.')).finally(()=>{b.disabled=false;b.textContent='Ver mi caso'})};
-$('fcaso').addEventListener('submit',e=>{e.preventDefault();busca(e.target.c.value,e.target.k.value)});
+const pide=a=>{$('kentra').hidden=a;$('kentra').style.display=a?'none':'contents';$('kpide').hidden=!a;$('epide').hidden=true;$('kpl').hidden=$('kpe').hidden=false;$('kpt').textContent='Envíame mi enlace';$('kpn').textContent='Escribe el correo que nos diste. Te mandamos un enlace que abre tu caso directo, sin código ni clave.';a?$('fcaso').m.focus():$('kpedir').focus()};
+const ep=t=>{$('epide').hidden=!t;$('epide').textContent=t};
+const manda=async()=>{const m=$('fcaso').m.value.trim(),b=$('kpe');ep('');if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(m)){ep('Revisa el correo. Tiene esta forma: nombre@correo.cl.');return $('fcaso').m.focus()}
+b.disabled=true;b.textContent='Enviando…';let ok=DEMO;try{if(!DEMO)ok=(await(await fetch(AGENDA_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({tipo:'enlace',correo:m})})).json()).ok===true}catch(x){}b.disabled=false;b.textContent='Enviar enlace';
+if(!ok)return ep('No pudimos enviarlo. Prueba de nuevo en un momento o escríbenos por WhatsApp.');
+$('kpl').hidden=b.hidden=true;$('kpt').textContent='Revisa tu correo';$('kpn').textContent=`Si ${m} tiene un caso con nosotros, el enlace te llega en unos minutos. Mira también en spam.`;$('kpt').focus()};
+$('kpedir').addEventListener('click',()=>pide(true));$('kpv').addEventListener('click',()=>pide(false));
+$('fcaso').addEventListener('submit',e=>{e.preventDefault();$('kpide').hidden?busca(e.target.c.value,e.target.k.value):manda()});
 const llega=()=>{const m=/^#\/caso\/([\w.-]+)\/([\w-]+)$/.exec(H_());if(m){$('fcaso').c.value=m[1];$('fcaso').k.value=m[2];busca(m[1],m[2])}else if(H_()==='#/caso'&&!$('ccaso').hidden)sal()};
 addEventListener('hashchange',llega);llega()}
 </script>
